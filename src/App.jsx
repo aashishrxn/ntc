@@ -10,12 +10,31 @@ import FiltersPanel from './components/FiltersPanel';
 import VideoPlayer from './components/VideoPlayer';
 import ClassTimeline from './components/ClassTimeline';
 import NotesGrid from './components/NotesGrid';
+import LoginScreen from './components/LoginScreen';
 
 const STORAGE_KEY_WATCHED = 'ntc4_watched_videos_v1';
 const STORAGE_KEY_THEME = 'ntc4_theme_v1';
+const STORAGE_KEY_USER = 'ntc4_user_session_v1';
+const STORAGE_KEY_LAST_USER = 'ntc4_last_user_v1';
+
+function readInitialQuery() {
+  const params = new URLSearchParams(window.location.search);
+  return {
+    tab: params.get('tab') === 'notes' ? 'notes' : 'classes',
+    date: params.get('date') || null,
+    month: params.get('month') || 'all',
+    instructor: params.get('instructor') || 'all',
+    subject: params.get('subject') || 'all',
+    status: params.get('status') || 'all',
+    sort: params.get('sort') === 'asc' ? 'asc' : 'desc',
+    q: params.get('q') || '',
+    videoId: params.get('video') ? Number(params.get('video')) : null,
+  };
+}
 
 export default function App() {
   const courseName = metaJson?.course_name || 'नेपाल टेलिकम NTC तह ४ प्रशासन सहायक 2082';
+  const initialQuery = useMemo(() => readInitialQuery(), []);
 
   const allVideos = useMemo(
     () => (videosJson?.data?.data || []).map(parseVideoItem),
@@ -39,6 +58,24 @@ export default function App() {
     [allVideos]
   );
 
+  const [user, setUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_USER);
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  const [lastUser, setLastUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_LAST_USER);
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem(STORAGE_KEY_THEME) || 'light';
@@ -56,18 +93,46 @@ export default function App() {
     }
   });
 
-  const [activeTab, setActiveTab] = useState('classes');
-  const [selectedMonth, setSelectedMonth] = useState('all');
-  const [calendarMonth, setCalendarMonth] = useState(
-    () => months[months.length - 1] || '2083-04'
+  const [activeTab, setActiveTab] = useState(initialQuery.tab);
+  const [selectedMonth, setSelectedMonth] = useState(
+    initialQuery.date ? initialQuery.date.slice(0, 7) : initialQuery.month
   );
-  const [selectedDate, setSelectedDate] = useState(null);
-  const [instructor, setInstructor] = useState('all');
-  const [subject, setSubject] = useState('all');
-  const [status, setStatus] = useState('all');
-  const [sortOrder, setSortOrder] = useState('desc');
-  const [search, setSearch] = useState('');
-  const [currentVideo, setCurrentVideo] = useState(null);
+  const [calendarMonth, setCalendarMonth] = useState(() => {
+    if (initialQuery.date) return initialQuery.date.slice(0, 7);
+    if (initialQuery.month !== 'all') return initialQuery.month;
+    return months[months.length - 1] || '2083-04';
+  });
+  const [selectedDate, setSelectedDate] = useState(initialQuery.date);
+  const [instructor, setInstructor] = useState(initialQuery.instructor);
+  const [subject, setSubject] = useState(initialQuery.subject);
+  const [status, setStatus] = useState(initialQuery.status);
+  const [sortOrder, setSortOrder] = useState(initialQuery.sort);
+  const [search, setSearch] = useState(initialQuery.q);
+  const [currentVideo, setCurrentVideo] = useState(() => {
+    if (!initialQuery.videoId) return null;
+    return allVideos.find((v) => v.id === initialQuery.videoId && v.ytId) || null;
+  });
+
+  // Sync URL query parameters with current state
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (activeTab !== 'classes') params.set('tab', activeTab);
+    if (selectedDate) {
+      params.set('date', selectedDate);
+    } else if (selectedMonth !== 'all') {
+      params.set('month', selectedMonth);
+    }
+    if (instructor !== 'all') params.set('instructor', instructor);
+    if (subject !== 'all') params.set('subject', subject);
+    if (status !== 'all') params.set('status', status);
+    if (sortOrder !== 'desc') params.set('sort', sortOrder);
+    if (search.trim()) params.set('q', search.trim());
+    if (currentVideo?.id) params.set('video', String(currentVideo.id));
+
+    const qs = params.toString();
+    const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    window.history.replaceState(null, '', nextUrl);
+  }, [activeTab, selectedDate, selectedMonth, instructor, subject, status, sortOrder, search, currentVideo?.id]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -172,6 +237,23 @@ export default function App() {
     setSearch('');
   }
 
+  function handleLogin(userObj) {
+    setUser(userObj);
+    setLastUser(userObj);
+    try {
+      localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(userObj));
+      localStorage.setItem(STORAGE_KEY_LAST_USER, JSON.stringify(userObj));
+    } catch {}
+  }
+
+  function handleLogout() {
+    setCurrentVideo(null);
+    setUser(null);
+    try {
+      localStorage.removeItem(STORAGE_KEY_USER);
+    } catch {}
+  }
+
   const summaryParts = [`${filteredVideos.length} कक्षा फेला पर्यो`];
   if (selectedDate) {
     summaryParts.push(`मिति: ${formatBSDateNepali(selectedDate)} (${selectedDate})`);
@@ -181,6 +263,18 @@ export default function App() {
 
   const watchedCount = allVideos.filter((v) => watchedSet.has(v.id)).length;
 
+  if (!user) {
+    return (
+      <LoginScreen
+        courseName={courseName}
+        lastUser={lastUser}
+        onLogin={handleLogin}
+        theme={theme}
+        onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+      />
+    );
+  }
+
   return (
     <>
       <Header
@@ -189,6 +283,8 @@ export default function App() {
         totalCount={allVideos.length}
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+        user={user}
+        onLogout={handleLogout}
       />
 
       <nav className="main-nav">
