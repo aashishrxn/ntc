@@ -10,12 +10,9 @@ import FiltersPanel from './components/FiltersPanel';
 import VideoPlayer from './components/VideoPlayer';
 import ClassTimeline from './components/ClassTimeline';
 import NotesGrid from './components/NotesGrid';
-import LoginScreen from './components/LoginScreen';
 
 const STORAGE_KEY_WATCHED = 'ntc4_watched_videos_v1';
 const STORAGE_KEY_THEME = 'ntc4_theme_v1';
-const STORAGE_KEY_USER = 'ntc4_user_session_v1';
-const STORAGE_KEY_LAST_USER = 'ntc4_last_user_v1';
 
 function readInitialQuery() {
   const params = new URLSearchParams(window.location.search);
@@ -57,24 +54,6 @@ export default function App() {
     () => [...new Set(allVideos.map((v) => v.subject))].sort(),
     [allVideos]
   );
-
-  const [user, setUser] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY_USER);
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
-
-  const [lastUser, setLastUser] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY_LAST_USER);
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
 
   const [theme, setTheme] = useState(() => {
     try {
@@ -237,23 +216,6 @@ export default function App() {
     setSearch('');
   }
 
-  function handleLogin(userObj) {
-    setUser(userObj);
-    setLastUser(userObj);
-    try {
-      localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(userObj));
-      localStorage.setItem(STORAGE_KEY_LAST_USER, JSON.stringify(userObj));
-    } catch {}
-  }
-
-  function handleLogout() {
-    setCurrentVideo(null);
-    setUser(null);
-    try {
-      localStorage.removeItem(STORAGE_KEY_USER);
-    } catch {}
-  }
-
   const summaryParts = [`${filteredVideos.length} कक्षा फेला पर्यो`];
   if (selectedDate) {
     summaryParts.push(`मिति: ${formatBSDateNepali(selectedDate)} (${selectedDate})`);
@@ -263,18 +225,6 @@ export default function App() {
 
   const watchedCount = allVideos.filter((v) => watchedSet.has(v.id)).length;
 
-  if (!user) {
-    return (
-      <LoginScreen
-        courseName={courseName}
-        lastUser={lastUser}
-        onLogin={handleLogin}
-        theme={theme}
-        onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-      />
-    );
-  }
-
   return (
     <>
       <Header
@@ -283,8 +233,6 @@ export default function App() {
         totalCount={allVideos.length}
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-        user={user}
-        onLogout={handleLogout}
       />
 
       <nav className="main-nav">

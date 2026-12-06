@@ -6,8 +6,6 @@ export default function Header({
   totalCount,
   theme,
   onToggleTheme,
-  user,
-  onLogout,
 }) {
   const pct = totalCount > 0 ? Math.round((watchedCount / totalCount) * 100) : 0;
 
@@ -33,25 +31,6 @@ export default function Header({
               <div className="progress-bar-fill" style={{ width: `${pct}%` }} />
             </div>
           </div>
-
-          {user && (
-            <div className="user-chip">
-              <span
-                className="user-name"
-                title={[user.email, user.address].filter(Boolean).join(' • ') || user.name}
-              >
-                👤 {user.name}
-              </span>
-              <button
-                className="btn-outline btn-sm"
-                type="button"
-                onClick={onLogout}
-                title="लगआउट / पुनः लगइन गर्नुहोस्"
-              >
-                लगआउट
-              </button>
-            </div>
-          )}
 
           <button
             className="icon-btn"
