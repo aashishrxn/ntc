@@ -1,0 +1,399 @@
+{
+  "status": 200,
+  "data": {
+    "data": [
+      {
+        "id": 69940,
+        "file_name": "ntc4th day 4th solution.",
+        "url": "https://api.udaanacademy.com.np/storage/69940/ntc4th-day-4th-solution..pdf",
+        "size": 2741936,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/69940/download?expires=1786594664&signature=7b5c89016e7cae48b656b979957520f113d0ef59881439bffa2bcca25110491e",
+        "updated_at": "2026-08-12T07:21:18.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 69514,
+        "file_name": "ntc4th qad day-4 solution",
+        "url": "https://api.udaanacademy.com.np/storage/69514/ntc4th-qad-day-4-solution.pdf",
+        "size": 277302,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/69514/download?expires=1786594664&signature=939fa90d571b8e7ee8f6e1cba77d10d0e9a7a01c639f6b1188615cf5d9dba965",
+        "updated_at": "2026-08-10T12:45:38.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 69209,
+        "file_name": "ntc4th day-2 solution",
+        "url": "https://api.udaanacademy.com.np/storage/69209/ntc4th-day-2-solution.pdf",
+        "size": 427478,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/69209/download?expires=1786594664&signature=58216ad4f0f4914cfe53765b0953725328eb71530f40c7ec049ae0b282ef9879",
+        "updated_at": "2026-08-09T12:35:19.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 68963,
+        "file_name": "नेपाल टेलिकम सहायक SOLUTION 2083-04-23",
+        "url": "https://api.udaanacademy.com.np/storage/68963/नेपाल-टेलिकम-सहायक-SOLUTION-2083-04-23.pdf",
+        "size": 359552,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/68963/download?expires=1786594664&signature=6591c36410610b4ba76b69e270fe465f5522411dcaf8b5b35ccb470a839366db",
+        "updated_at": "2026-08-08T10:16:01.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 68335,
+        "file_name": "NTC4TH QAD DAY-1 SOLUTION",
+        "url": "https://api.udaanacademy.com.np/storage/68335/NTC4TH-QAD-DAY-1-SOLUTION.pdf",
+        "size": 314235,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/68335/download?expires=1786594664&signature=51b44b7ced16ab7c408d5b6d24a09081e74243f37b3c3bc186e68d5048c3e74b",
+        "updated_at": "2026-08-07T06:41:57.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 68114,
+        "file_name": "नेपाल टेलिकम सहायक solution 2083-04-09",
+        "url": "https://api.udaanacademy.com.np/storage/68114/नेपाल-टेलिकम-सहायक-solution-2083-04-09.pdf",
+        "size": 317688,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/68114/download?expires=1786594664&signature=73205d3aea5a95d1a181ab8e840dd4e61f662e042c7c7f894f5b90d32b0c8118",
+        "updated_at": "2026-08-04T06:16:11.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 68045,
+        "file_name": "New aarthik noteee 2083 by ashman sir",
+        "url": "https://api.udaanacademy.com.np/storage/68045/New-aarthik-noteee-2083-by-ashman-sir.pdf",
+        "size": 1351093,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/68045/download?expires=1786594664&signature=ce7a6ffecdb6b806c66a8fddf0bb839da991ac69e70cdcb7452c5e279fd5810d",
+        "updated_at": "2026-08-03T05:52:55.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 67933,
+        "file_name": "नेपाल टेलिकम सहायक solution 2083-04-16",
+        "url": "https://api.udaanacademy.com.np/storage/67933/नेपाल-टेलिकम-सहायक-solution-2083-04-16.pdf",
+        "size": 309501,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/67933/download?expires=1786594664&signature=8978acea9aa58c0f39b71d908813148f7d0d593fd78bac024a668f3a32439f0f",
+        "updated_at": "2026-08-02T09:34:32.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 65975,
+        "file_name": "नेपाल टेलिकम सहायक 2083-04-02",
+        "url": "https://api.udaanacademy.com.np/storage/65975/नेपाल-टेलिकम-सहायक-2083-04-02.pdf",
+        "size": 333792,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/65975/download?expires=1786594664&signature=f95841fb0e9d750e85f956c3991cd715c4125827efe9fb2a1ff9b339969362a0",
+        "updated_at": "2026-07-24T10:29:33.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 65570,
+        "file_name": "BAZAR NOTE krishna sir (ntc)",
+        "url": "https://api.udaanacademy.com.np/storage/65570/BAZAR-NOTE-krishna-sir-(ntc).pdf",
+        "size": 790521,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/65570/download?expires=1786594664&signature=758e373f482355eb31f7c1723a99607a10954d3bd69517ab27fd7228adea6e00",
+        "updated_at": "2026-07-21T09:52:09.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 64657,
+        "file_name": "plann  note ashman sir",
+        "url": "https://api.udaanacademy.com.np/storage/64657/plann--note-ashman-sir.pdf",
+        "size": 209768,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/64657/download?expires=1786594664&signature=f3161df3c021779a62f719c52ee3fe622373fd4093f3c15c66f9020499757912",
+        "updated_at": "2026-07-16T07:29:36.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 18585,
+        "file_name": "नेपालको इतिहास",
+        "url": "https://api.udaanacademy.com.np/storage/18585/नेपालको-इतिहास.pdf",
+        "size": 555663,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/18585/download?expires=1786594664&signature=2dfa288353f31fd7aedf54e6f9b63c8058796f1fc1a3789249ec45e65d909250",
+        "updated_at": "2026-06-30T10:56:38.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 61411,
+        "file_name": "Budget 2083 84 short note",
+        "url": "https://api.udaanacademy.com.np/storage/61411/Budget-2083-84-short-note.pdf",
+        "size": 1154985,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/61411/download?expires=1786594664&signature=21b3fa14c332998985f0d0964eb66df471cdd69854252dba57854ade5a3da865",
+        "updated_at": "2026-06-30T05:52:34.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 57922,
+        "file_name": "नेपाल टेलिकम सहायक",
+        "url": "https://api.udaanacademy.com.np/storage/57922/नेपाल-टेलिकम-सहायक.pdf",
+        "size": 643293,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/57922/download?expires=1786594664&signature=21ef5189411bbdb93b02d5c4ef096a765a5786851a4e6349b37c11f9ff66705e",
+        "updated_at": "2026-06-18T03:00:43.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 20428,
+        "file_name": "अन्तर्राष्ट्रिय सम्बन्ध",
+        "url": "https://api.udaanacademy.com.np/storage/20428/अन्तर्राष्ट्रिय-सम्बन्ध.pdf",
+        "size": 381526,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/20428/download?expires=1786594664&signature=0405ff9a23fa58af0222bce743b614f3966e14d114cb84e192b6a7c7e16ceb29",
+        "updated_at": "2026-04-28T09:17:26.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 19075,
+        "file_name": "जनस्वास्थ्य, रोग, खाद्य, पोषण Notes by Sabin Ghimire Sir",
+        "url": "https://api.udaanacademy.com.np/storage/19075/जनस्वास्थ्य,-रोग,-खाद्य,-पोषण-Notes-by-Sabin-Ghimire-Sir.pdf",
+        "size": 339116,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/19075/download?expires=1786594664&signature=7b67a588931d4548e316fb4d471b33a59a0e21edafdd426a1b851febcf397719",
+        "updated_at": "2026-04-28T05:52:42.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 20434,
+        "file_name": "समसामयिक घटना (1)",
+        "url": "https://api.udaanacademy.com.np/storage/20434/समसामयिक-घटना-(1).pdf",
+        "size": 2924056,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/20434/download?expires=1786594664&signature=56692046f4ba4f183f69ebe36a6b60c8032a41797de67e37f5f5ee2409b1e239",
+        "updated_at": "2026-04-28T05:52:09.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 20234,
+        "file_name": "नेपाल टेलिकम सहायक 2083-01-12.pdf",
+        "url": "https://api.udaanacademy.com.np/storage/20234/नेपाल-टेलिकम-सहायक-2083-01-12.pdf.pdf",
+        "size": 2751096,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/20234/download?expires=1786594664&signature=a109a2edc8d5d050f1dcb13bdceeeb37af2b7fce5918eaaa67a444a601aad9c1",
+        "updated_at": "2026-04-26T06:14:29.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 18962,
+        "file_name": "जनस्वास्थ्य, रोग, खाद्य, पोषण Notes by Sabin Ghimire Sir",
+        "url": "https://api.udaanacademy.com.np/storage/18962/जनस्वास्थ्य,-रोग,-खाद्य,-पोषण-Notes-by-Sabin-Ghimire-Sir.pdf",
+        "size": 339116,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/18962/download?expires=1786594664&signature=707a80a8942dc77eb0c4c9604eb33a6fff87fb8a5831dc8554c2a05f56beb729",
+        "updated_at": "2026-04-24T05:43:08.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 18598,
+        "file_name": "दैनिक जीवनमा प्रयोग हुने वस्तुहरु Notes by Sabin Ghimire Sir",
+        "url": "https://api.udaanacademy.com.np/storage/18598/दैनिक-जीवनमा-प्रयोग-हुने-वस्तुहरु-Notes-by-Sabin-Ghimire-Sir.pdf",
+        "size": 491887,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/18598/download?expires=1786594664&signature=5863a96f6bf885290dc7c0b7d510bc28cc954505ca9799b010053466e5b7433c",
+        "updated_at": "2026-04-23T01:07:38.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 17662,
+        "file_name": "समसामयिक गतिविधि",
+        "url": "https://api.udaanacademy.com.np/storage/17662/समसामयिक-गतिविधि.pdf",
+        "size": 887015,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/17662/download?expires=1786594664&signature=6b3e0830860327a2c0e730a3ba2f8244ee368420d807572f529f9918d28b18cf",
+        "updated_at": "2026-04-17T16:19:24.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 17312,
+        "file_name": "PSD",
+        "url": "https://api.udaanacademy.com.np/storage/17312/PSD.pdf",
+        "size": 889283,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/17312/download?expires=1786594664&signature=d7e471745d1cf71a20c0ecb2337d057ead5fc988927ee99659716f5b03f2fbae",
+        "updated_at": "2026-04-13T06:01:31.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 15461,
+        "file_name": "ITU NOTE (4)",
+        "url": "https://api.udaanacademy.com.np/storage/15461/ITU-NOTE-(4).pdf",
+        "size": 1031565,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/15461/download?expires=1786594664&signature=6345ffc72306c9c12067b3b9ad6eb6497f40e3c3819a6af4f9576d04b21fc511",
+        "updated_at": "2026-04-04T08:26:40.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 15414,
+        "file_name": "नेपाल टेलिकमको सेवाको प्रभावकारीता -लेख कृ्ष्ण सर",
+        "url": "https://api.udaanacademy.com.np/storage/15414/नेपाल-टेलिकमको-सेवाको-प्रभावकारीता--लेख-कृ्ष्ण-सर.pdf",
+        "size": 511713,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/15414/download?expires=1786594664&signature=e7b18350dd883684cfaf606fb026042937cfdba445bcdc1bdc6925ba8dcdeb4e",
+        "updated_at": "2026-04-02T06:04:40.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 15415,
+        "file_name": "कर्मचारी विनियमावली,२०७८",
+        "url": "https://api.udaanacademy.com.np/storage/15415/कर्मचारी-विनियमावली,२०७८.pdf",
+        "size": 1545109,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/15415/download?expires=1786594664&signature=d7cedd081ba03ad93b30c072a5e5a90f15df85b9047ccfa2fc2c0a247528d3cc",
+        "updated_at": "2026-04-02T06:04:36.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 15416,
+        "file_name": "16.सचनक_हक_समबनध_ऐन_२०६४",
+        "url": "https://api.udaanacademy.com.np/storage/15416/16.सचनक_हक_समबनध_ऐन_२०६४.pdf",
+        "size": 494927,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/15416/download?expires=1786594664&signature=d3d0379ca7a921abc8f74f2adab53d8f6112b3e2b2dab302b4c31baee05cdcf4",
+        "updated_at": "2026-04-02T06:04:32.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 15417,
+        "file_name": "14.दूरसञ्चार ऐन, २०५३_b17orrm",
+        "url": "https://api.udaanacademy.com.np/storage/15417/14.दूरसञ्चार-ऐन,-२०५३_b17orrm.pdf",
+        "size": 984137,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/15417/download?expires=1786594664&signature=a4487586efd718b5aca7cf5f75373aff4990d0d06f9c43ec44e6d67d6ad8cf77",
+        "updated_at": "2026-04-02T06:04:29.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 15418,
+        "file_name": "१३. दूरसञ्चार नियमावली, २०५४_ygfofl2",
+        "url": "https://api.udaanacademy.com.np/storage/15418/१३.-दूरसञ्चार-नियमावली,-२०५४_ygfofl2.pdf",
+        "size": 1146489,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/15418/download?expires=1786594664&signature=b9e0763c14354c88c3bee5f0844ea6ddaaee2b008e0b4989cbb5ba78c7aac845",
+        "updated_at": "2026-04-02T06:04:24.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 15419,
+        "file_name": "10.सुशासन (व्यवस्थापन तथा सञ्चालन) ऐन, २०६४_rbx6erv",
+        "url": "https://api.udaanacademy.com.np/storage/15419/10.सुशासन-(व्यवस्थापन-तथा-सञ्चालन)-ऐन,-२०६४_rbx6erv.pdf",
+        "size": 655104,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/15419/download?expires=1786594664&signature=38da86a9c2f03e09bf332d38fbb2873ef9e69bfde1edaeaba02c442c013629bd",
+        "updated_at": "2026-04-02T06:04:21.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 15362,
+        "file_name": "सुशासन ऐन २०६४.- udaan docx EDIT",
+        "url": "https://api.udaanacademy.com.np/storage/15362/सुशासन-ऐन-२०६४.--udaan-docx-EDIT.pdf",
+        "size": 695139,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/15362/download?expires=1786594664&signature=294499d6a88a58fca214f2c2bea0a17d9129d05d054d2f2fff1e1373d58de96e",
+        "updated_at": "2026-04-01T05:38:48.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 7550,
+        "file_name": "समसामयिक भाग 1 by Sabin Ghimire Sir",
+        "url": "https://api.udaanacademy.com.np/storage/7550/समसामयिक-भाग-1-by-Sabin-Ghimire-Sir.pdf",
+        "size": 693929,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/7550/download?expires=1786594664&signature=c85cb4b06e9603f9adb4747d38be781a924fe4c8e18ebb09261db40534586726",
+        "updated_at": "2026-03-31T08:51:05.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 7551,
+        "file_name": "समसामयिक भाग 2 by Sabin Ghimire Sir",
+        "url": "https://api.udaanacademy.com.np/storage/7551/समसामयिक-भाग-2-by-Sabin-Ghimire-Sir.pdf",
+        "size": 711319,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/7551/download?expires=1786594664&signature=3be3ec5f3508ba725a4fbac1744177ccd23b6b4f57ca95a88d871b3d647792a2",
+        "updated_at": "2026-03-31T08:51:04.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 8429,
+        "file_name": "बजार व्यवस्थापन edit_page-0001",
+        "url": "https://api.udaanacademy.com.np/storage/8429/बजार-व्यवस्थापन-edit_page-0001.pdf",
+        "size": 2050629,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/8429/download?expires=1786594664&signature=2fd9d06582d4115e227df81b7cf4a95c6ef39a2fc6e27bbd3662c1d861abe519",
+        "updated_at": "2026-03-31T08:50:58.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 13832,
+        "file_name": "संस्थागत ज्ञान NTC Uddan",
+        "url": "https://api.udaanacademy.com.np/storage/13832/संस्थागत-ज्ञान-NTC-Uddan.pdf",
+        "size": 1502346,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/13832/download?expires=1786594664&signature=8599173f18b04c9368b37b0218cd1adba1fe6cd4bb6af0dc1c06f5a173963c80",
+        "updated_at": "2026-03-30T15:39:09.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      },
+      {
+        "id": 15086,
+        "file_name": "नेपाल टेलिकम सहायक  समाधान १२–०७",
+        "url": "https://api.udaanacademy.com.np/storage/15086/नेपाल-टेलिकम-सहायक--समाधान-१२–०७.pdf",
+        "size": 522923,
+        "type": "temp_notes",
+        "download_url": "https://api.udaanacademy.com.np/media/15086/download?expires=1786594664&signature=42f3d938d4ce4dc684f4c87eacb52575cfda8a6535c4fe5d26308ac73d016ac6",
+        "updated_at": "2026-03-30T15:38:08.000000Z",
+        "has_seen": false,
+        "is_downloadable": true
+      }
+    ],
+    "pagination": {
+      "total": 35,
+      "per_page": 1000000000000,
+      "current_page": 1,
+      "total_pages": 1
+    }
+  },
+  "message": "Action Completed Successfully!"
+}
