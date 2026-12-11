@@ -1,5 +1,6 @@
 import React from 'react';
 import { formatBSDateNepali } from '../utils/nepaliDate';
+import Icon from './Icon';
 
 export default function NotesGrid({ notes }) {
   return (
@@ -15,11 +16,14 @@ export default function NotesGrid({ notes }) {
           {notes.map((n) => (
             <div key={n.id} className="note-card">
               <div>
-                <div className="note-title">📄 {n.title}</div>
+                <div className="note-title">
+                  <span className="note-icon"><Icon name="file" size={16} /></span>
+                  {n.title}
+                </div>
                 <div className="note-meta">
                   {n.bsDate && (
-                    <span className="tag-badge">
-                      {formatBSDateNepali(n.bsDate)} ({n.bsDate})
+                    <span className="chip">
+                      {formatBSDateNepali(n.bsDate)}
                     </span>
                   )}
                   {n.sizeLabel && <span>{n.sizeLabel}</span>}
@@ -28,20 +32,20 @@ export default function NotesGrid({ notes }) {
               </div>
               <div className="note-actions">
                 <a
-                  className="btn-primary"
+                  className="btn btn-primary btn-sm"
                   href={n.url}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  खोल्नुहोस् ↗
+                  खोल्नुहोस् <Icon name="external" size={13} />
                 </a>
                 <a
-                  className="btn-outline"
+                  className="btn btn-outline btn-sm"
                   href={n.downloadUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  डाउनलोड ⬇
+                  <Icon name="download" size={13} /> डाउनलोड
                 </a>
               </div>
             </div>
