@@ -10,14 +10,39 @@ import FiltersPanel from './components/FiltersPanel';
 import VideoPlayer from './components/VideoPlayer';
 import ClassTimeline from './components/ClassTimeline';
 import NotesGrid from './components/NotesGrid';
+import Icon from './components/Icon';
+import SyllabusView, { SyllabusFilters } from './components/SyllabusView';
+import { mapVideoToTopics } from './utils/mapSyllabus';
+import { buildSyllabusTree, syllabusCoverage } from './utils/syllabusTree';
+import { TOPIC_BY_ID } from './data/syllabus';
 
 const STORAGE_KEY_WATCHED = 'ntc4_watched_videos_v1';
 const STORAGE_KEY_THEME = 'ntc4_theme_v1';
+const STORAGE_KEY_TOPIC_DONE = 'ntc4_topic_done_v1';
+
+function loadSet(key) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || '[]');
+    return new Set(Array.isArray(saved) ? saved : []);
+  } catch {
+    return new Set();
+  }
+}
+
+// A class matches a topic filter if it is mapped to that line or to one of its sub-lines.
+function videoInTopic(v, topic) {
+  if (topic === 'all') return true;
+  return v.topicIds.some((id) => id === topic || TOPIC_BY_ID[id]?.parentId === topic);
+}
 
 function readInitialQuery() {
   const params = new URLSearchParams(window.location.search);
   return {
-    tab: params.get('tab') === 'notes' ? 'notes' : 'classes',
+    tab: ['notes', 'classes'].includes(params.get('tab')) ? params.get('tab') : 'syllabus',
+    paper: params.get('paper') || 'all',
+    section: params.get('section') || 'all',
+    topic: params.get('topic') || 'all',
+    coverage: params.get('cov') || 'all',
     date: params.get('date') || null,
     month: params.get('month') || 'all',
     instructor: params.get('instructor') || 'all',
@@ -34,7 +59,13 @@ export default function App() {
   const initialQuery = useMemo(() => readInitialQuery(), []);
 
   const allVideos = useMemo(
-    () => (videosJson?.data?.data || []).map(parseVideoItem),
+    () =>
+      (videosJson?.data?.data || []).map((item) => {
+        const v = parseVideoItem(item);
+        // Titles like "1.1.1 || नेपालको भूगोल" put the topic name in the next segment.
+        const title = /[^\d.\s|]/.test(v.title) ? v.title : `${v.title} ${v.subject}`.trim();
+        return { ...v, title, topicIds: mapVideoToTopics(v.rawTitle) };
+      }),
     []
   );
   const allNotes = useMemo(
@@ -63,14 +94,14 @@ export default function App() {
     }
   });
 
-  const [watchedSet, setWatchedSet] = useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_WATCHED) || '[]');
-      return new Set(Array.isArray(saved) ? saved : []);
-    } catch {
-      return new Set();
-    }
-  });
+  const [watchedSet, setWatchedSet] = useState(() => loadSet(STORAGE_KEY_WATCHED));
+  const [topicDone, setTopicDone] = useState(() => loadSet(STORAGE_KEY_TOPIC_DONE));
+  const [syPaper, setSyPaper] = useState(initialQuery.paper);
+  const [sySection, setSySection] = useState(initialQuery.section);
+  const [syTopic, setSyTopic] = useState(initialQuery.topic);
+  const [syCoverage, setSyCoverage] = useState(initialQuery.coverage);
+  const [expanded, setExpanded] = useState(() => new Set());
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const [activeTab, setActiveTab] = useState(initialQuery.tab);
   const [selectedMonth, setSelectedMonth] = useState(
@@ -95,7 +126,11 @@ export default function App() {
   // Sync URL query parameters with current state
   useEffect(() => {
     const params = new URLSearchParams();
-    if (activeTab !== 'classes') params.set('tab', activeTab);
+    if (activeTab !== 'syllabus') params.set('tab', activeTab);
+    if (syPaper !== 'all') params.set('paper', syPaper);
+    if (sySection !== 'all') params.set('section', sySection);
+    if (syTopic !== 'all') params.set('topic', syTopic);
+    if (syCoverage !== 'all') params.set('cov', syCoverage);
     if (selectedDate) {
       params.set('date', selectedDate);
     } else if (selectedMonth !== 'all') {
@@ -111,7 +146,7 @@ export default function App() {
     const qs = params.toString();
     const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
     window.history.replaceState(null, '', nextUrl);
-  }, [activeTab, selectedDate, selectedMonth, instructor, subject, status, sortOrder, search, currentVideo?.id]);
+  }, [activeTab, selectedDate, selectedMonth, instructor, subject, status, sortOrder, search, currentVideo?.id, syPaper, sySection, syTopic, syCoverage]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -125,6 +160,12 @@ export default function App() {
       localStorage.setItem(STORAGE_KEY_WATCHED, JSON.stringify([...watchedSet]));
     } catch {}
   }, [watchedSet]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_TOPIC_DONE, JSON.stringify([...topicDone]));
+    } catch {}
+  }, [topicDone]);
 
   function handleToggleWatched(id) {
     setWatchedSet((prev) => {
@@ -153,13 +194,14 @@ export default function App() {
       if (subject !== 'all' && v.subject !== subject) return false;
       if (status === 'watched' && !watchedSet.has(v.id)) return false;
       if (status === 'unwatched' && watchedSet.has(v.id)) return false;
+      if (!videoInTopic(v, syTopic)) return false;
       if (q) {
         const hay = `${v.rawTitle} ${v.bsDate || ''} ${formatBSDateNepali(v.bsDate)} ${v.instructor} ${v.subject}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [allVideos, selectedDate, selectedMonth, instructor, subject, status, search, watchedSet]);
+  }, [allVideos, selectedDate, selectedMonth, instructor, subject, status, search, watchedSet, syTopic]);
 
   const groupedDates = useMemo(() => {
     const groups = new Map();
@@ -187,9 +229,137 @@ export default function App() {
     return list;
   }, [groupedDates]);
 
+  // ---------- Syllabus (LMS) view ----------
+  const videoFilterActive =
+    Boolean(selectedDate) || selectedMonth !== 'all' || instructor !== 'all' || status !== 'all';
+
+  const syllabusTree = useMemo(
+    () =>
+      buildSyllabusTree({
+        videos: allVideos,
+        watchedSet,
+        topicDone,
+        search,
+        videoFilterActive,
+        paper: syPaper,
+        section: sySection,
+        topic: syTopic,
+        coverage: syCoverage,
+        passVideo: (v) => {
+          if (selectedDate && v.bsDate !== selectedDate) return false;
+          if (!selectedDate && selectedMonth !== 'all' && v.bsMonth !== selectedMonth) return false;
+          if (instructor !== 'all' && v.instructor !== instructor) return false;
+          if (status === 'watched' && !watchedSet.has(v.id)) return false;
+          if (status === 'unwatched' && watchedSet.has(v.id)) return false;
+          return true;
+        },
+      }),
+    [allVideos, watchedSet, topicDone, search, videoFilterActive, syPaper, sySection, syTopic, syCoverage, selectedDate, selectedMonth, instructor, status]
+  );
+
+  // Full syllabus-order playlist (no filters) to find the next unwatched lesson.
+  const fullSyllabusPlaylist = useMemo(
+    () =>
+      buildSyllabusTree({
+        videos: allVideos,
+        watchedSet: new Set(),
+        topicDone: new Set(),
+        search: '',
+        paper: 'all',
+        section: 'all',
+        topic: 'all',
+        coverage: 'all',
+        passVideo: () => true,
+      }).playlist,
+    [allVideos]
+  );
+  const nextUpVideo = fullSyllabusPlaylist.find((v) => !watchedSet.has(v.id)) || null;
+  const nextUp = nextUpVideo
+    ? { video: nextUpVideo, code: TOPIC_BY_ID[nextUpVideo.topicIds[0]]?.code || '★' }
+    : null;
+
+  const coverage = useMemo(
+    () => syllabusCoverage(allVideos, watchedSet, topicDone),
+    [allVideos, watchedSet, topicDone]
+  );
+
+  const syllabusFilterActive =
+    videoFilterActive || search.trim() !== '' || syPaper !== 'all' || sySection !== 'all' || syTopic !== 'all' || syCoverage !== 'all';
+
+  // All line ids currently visible in the syllabus tree.
+  const visibleRowIds = useMemo(() => {
+    const ids = [];
+    for (const p of syllabusTree.papers)
+      for (const s of p.sections)
+        for (const r of s.rows) {
+          ids.push(r.id);
+          for (const c of r.children) ids.push(c.id);
+        }
+    if (syllabusTree.extra) ids.push('extra');
+    return ids;
+  }, [syllabusTree]);
+
+  // When a filter changes, open every visible line so matching classes show straight away.
+  useEffect(() => {
+    if (syllabusFilterActive && syCoverage !== 'without') setExpanded(new Set(visibleRowIds));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedDate, selectedMonth, instructor, status, search, syPaper, sySection, syTopic, syCoverage]);
+
+  function toggleExpand(id) {
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function toggleTopicDone(id) {
+    setTopicDone((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function openTopicInSyllabus(id) {
+    setActiveTab('syllabus');
+    setSyPaper('all');
+    setSySection('all');
+    setSyTopic(id);
+    setSyCoverage('all');
+  }
+
+  function playFromSyllabus(v) {
+    const tid = v.topicIds[0];
+    const parent = TOPIC_BY_ID[tid]?.parentId;
+    setExpanded((prev) => new Set([...prev, tid, ...(parent ? [parent] : [])]));
+    const inFiltered = syllabusTree.playlist.some((x) => x.id === v.id);
+    openVideo(v, inFiltered ? syllabusTree.playlist : fullSyllabusPlaylist);
+  }
+
+  // The queue is captured when a lesson is opened, so filters changed behind the
+  // popup do not reshuffle next/previous.
+  const [playerQueue, setPlayerQueue] = useState(null);
+  const [playerGroupBy, setPlayerGroupBy] = useState(initialQuery.tab === 'syllabus' ? 'topic' : 'date');
+  const playlist =
+    playerQueue || (activeTab === 'syllabus' ? syllabusTree.playlist : orderedPlayable);
   const currentPlayIndex = currentVideo
-    ? orderedPlayable.findIndex((v) => v.id === currentVideo.id)
+    ? playlist.findIndex((v) => v.id === currentVideo.id)
     : -1;
+
+  function openVideo(v, queue) {
+    const list = queue && queue.some((x) => x.id === v.id) ? queue : [v];
+    setPlayerQueue(list);
+    setPlayerGroupBy(activeTab === 'syllabus' ? 'topic' : 'date');
+    setCurrentVideo(v);
+  }
+
+  function closeVideo() {
+    setCurrentVideo(null);
+    setPlayerQueue(null);
+  }
 
   const filteredNotes = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -205,9 +375,14 @@ export default function App() {
     instructor !== 'all' ||
     subject !== 'all' ||
     status !== 'all' ||
-    search.trim() !== '';
+    search.trim() !== '' ||
+    syTopic !== 'all';
 
   function handleClearAllFilters() {
+    setSyPaper('all');
+    setSySection('all');
+    setSyTopic('all');
+    setSyCoverage('all');
     setSelectedMonth('all');
     setSelectedDate(null);
     setInstructor('all');
@@ -225,6 +400,34 @@ export default function App() {
 
   const watchedCount = allVideos.filter((v) => watchedSet.has(v.id)).length;
 
+  // Number of active filters, shown on the mobile filter toggle.
+  const activeFilterCount = [
+    Boolean(selectedDate) || selectedMonth !== 'all',
+    instructor !== 'all',
+    status !== 'all',
+    syTopic !== 'all',
+    activeTab === 'syllabus' && syPaper !== 'all',
+    activeTab === 'syllabus' && sySection !== 'all',
+    activeTab === 'syllabus' && syCoverage !== 'all',
+    activeTab === 'classes' && subject !== 'all',
+  ].filter(Boolean).length;
+
+  const syllabusLineCount = syllabusTree.papers.reduce(
+    (n, p) => n + p.sections.reduce((m, sec) => m + sec.lineCount, 0),
+    syllabusTree.extra ? 1 : 0
+  );
+  const syllabusClassCount = syllabusTree.playlist.length;
+  const syllabusSummaryParts = [
+    `${syllabusLineCount} पाठ्यक्रम बुँदा`,
+    `${syllabusClassCount} कक्षा (पाठ्यक्रमको क्रममा)`,
+  ];
+  if (selectedDate) {
+    syllabusSummaryParts.push(`मिति: ${formatBSDateNepali(selectedDate)} मा पढाइएका बुँदा`);
+  } else if (selectedMonth !== 'all') {
+    syllabusSummaryParts.push(`महिना: ${formatBSMonthNepali(selectedMonth)}`);
+  }
+  const syllabusSummary = syllabusSummaryParts.join(' • ');
+
   return (
     <>
       <Header
@@ -239,13 +442,24 @@ export default function App() {
         <div className="container nav-inner">
           <div className="tab-group" role="tablist">
             <button
+              className={`tab-btn ${activeTab === 'syllabus' ? 'active' : ''}`}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'syllabus'}
+              onClick={() => setActiveTab('syllabus')}
+            >
+              <Icon name="book" size={16} /> पाठ्यक्रम
+              <span className="tab-sub">Syllabus</span>
+            </button>
+            <button
               className={`tab-btn ${activeTab === 'classes' ? 'active' : ''}`}
               type="button"
               role="tab"
               aria-selected={activeTab === 'classes'}
               onClick={() => setActiveTab('classes')}
             >
-              📅 कक्षा तालिका (Videos) <span className="count-chip">{allVideos.length}</span>
+              <Icon name="calendar" size={16} /> कक्षा तालिका
+              <span className="count-chip">{allVideos.length}</span>
             </button>
             <button
               className={`tab-btn ${activeTab === 'notes' ? 'active' : ''}`}
@@ -254,17 +468,20 @@ export default function App() {
               aria-selected={activeTab === 'notes'}
               onClick={() => setActiveTab('notes')}
             >
-              📄 अध्ययन सामग्री (Notes) <span className="count-chip">{allNotes.length}</span>
+              <Icon name="file" size={16} /> नोट्स
+              <span className="count-chip">{allNotes.length}</span>
             </button>
           </div>
 
           <div className="search-box">
-            <span className="search-icon">🔍</span>
+            <span className="search-icon">
+              <Icon name="search" size={16} />
+            </span>
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="विषय, शिक्षक, मिति (जस्तै 2083-04-28) खोज्नुहोस्..."
+              placeholder="बुँदा, विषय, शिक्षक वा मिति (2083-04-28) खोज्नुहोस्…"
               autoComplete="off"
             />
             {search && (
@@ -274,7 +491,7 @@ export default function App() {
                 onClick={() => setSearch('')}
                 title="खोज सफा गर्नुहोस्"
               >
-                ✕
+                <Icon name="close" size={14} />
               </button>
             )}
           </div>
@@ -282,10 +499,50 @@ export default function App() {
       </nav>
 
       <main className="container main-content">
-        {activeTab === 'classes' ? (
+        {activeTab === 'notes' ? (
+          <NotesGrid notes={filteredNotes} />
+        ) : (
           <section className="view-section active">
+            <div className="mobile-filter-bar">
+              <button
+                type="button"
+                className={`btn btn-outline ${filtersOpen ? 'is-on' : ''}`}
+                onClick={() => setFiltersOpen((o) => !o)}
+                aria-expanded={filtersOpen}
+                aria-controls="sidebar-panel"
+              >
+                <Icon name="filter" size={15} /> फिल्टर र मिति
+                {activeFilterCount > 0 && <span className="count-chip">{activeFilterCount}</span>}
+                <Icon name={filtersOpen ? 'chevronDown' : 'chevronRight'} size={14} />
+              </button>
+              {activeFilterCount > 0 && (
+                <button type="button" className="btn btn-ghost btn-sm" onClick={handleClearAllFilters}>
+                  <Icon name="close" size={13} /> हटाउनुहोस्
+                </button>
+              )}
+            </div>
             <div className="layout-grid">
-              <aside className="sidebar">
+              <aside id="sidebar-panel" className={`sidebar ${filtersOpen ? 'open' : ''}`}>
+                {activeTab === 'syllabus' && (
+                  <SyllabusFilters
+                    paper={syPaper}
+                    section={sySection}
+                    topic={syTopic}
+                    coverage={syCoverage}
+                    instructor={instructor}
+                    status={status}
+                    instructors={instructors}
+                    onChange={(patch) => {
+                      if ('paper' in patch) setSyPaper(patch.paper);
+                      if ('section' in patch) setSySection(patch.section);
+                      if ('topic' in patch) setSyTopic(patch.topic);
+                      if ('coverage' in patch) setSyCoverage(patch.coverage);
+                      if ('instructor' in patch) setInstructor(patch.instructor);
+                      if ('status' in patch) setStatus(patch.status);
+                    }}
+                  />
+                )}
+
                 <NepaliCalendar
                   months={months}
                   videos={allVideos}
@@ -308,69 +565,94 @@ export default function App() {
                   }}
                 />
 
-                <FiltersPanel
-                  instructors={instructors}
-                  subjects={subjects}
-                  instructor={instructor}
-                  subject={subject}
-                  status={status}
-                  sortOrder={sortOrder}
-                  onChangeInstructor={setInstructor}
-                  onChangeSubject={setSubject}
-                  onChangeStatus={setStatus}
-                  onChangeSortOrder={setSortOrder}
-                />
+                {activeTab === 'classes' && (
+                  <FiltersPanel
+                    instructors={instructors}
+                    subjects={subjects}
+                    instructor={instructor}
+                    subject={subject}
+                    status={status}
+                    sortOrder={sortOrder}
+                    topic={syTopic}
+                    onChangeInstructor={setInstructor}
+                    onChangeSubject={setSubject}
+                    onChangeStatus={setStatus}
+                    onChangeSortOrder={setSortOrder}
+                    onChangeTopic={setSyTopic}
+                  />
+                )}
               </aside>
 
               <div className="timeline-area">
-                <VideoPlayer
-                  video={currentVideo}
-                  isWatched={currentVideo ? watchedSet.has(currentVideo.id) : false}
-                  hasPrev={currentPlayIndex > 0}
-                  hasNext={
-                    currentPlayIndex !== -1 && currentPlayIndex < orderedPlayable.length - 1
-                  }
-                  onPrev={() =>
-                    currentPlayIndex > 0 &&
-                    setCurrentVideo(orderedPlayable[currentPlayIndex - 1])
-                  }
-                  onNext={() =>
-                    currentPlayIndex !== -1 &&
-                    currentPlayIndex < orderedPlayable.length - 1 &&
-                    setCurrentVideo(orderedPlayable[currentPlayIndex + 1])
-                  }
-                  onToggleWatched={handleToggleWatched}
-                  onAutoMarkWatched={handleAutoMarkWatched}
-                  onClose={() => setCurrentVideo(null)}
-                />
 
-                <div className="results-bar">
-                  <div className="results-summary">{summaryParts.join(' • ')}</div>
-                  {hasActiveFilter && (
-                    <button
-                      className="btn-outline"
-                      type="button"
-                      onClick={handleClearAllFilters}
-                    >
-                      फिल्टर हटाउनुहोस्
-                    </button>
-                  )}
-                </div>
+                {activeTab === 'syllabus' ? (
+                  <SyllabusView
+                    tree={syllabusTree}
+                    coverage={coverage}
+                    nextUp={nextUp}
+                    onContinue={() => nextUp && playFromSyllabus(nextUp.video)}
+                    summary={syllabusSummary}
+                    hasActiveFilter={syllabusFilterActive}
+                    onClearFilters={handleClearAllFilters}
+                    onExpandAll={() => setExpanded(new Set(visibleRowIds))}
+                    onCollapseAll={() => setExpanded(new Set())}
+                    ctx={{
+                      expanded,
+                      onToggleExpand: toggleExpand,
+                      watchedSet,
+                      currentVideoId: currentVideo?.id || null,
+                      onPlay: playFromSyllabus,
+                      onToggleWatched: handleToggleWatched,
+                      topicDone,
+                      onToggleTopicDone: toggleTopicDone,
+                    }}
+                  />
+                ) : (
+                  <>
+                    <div className="results-bar">
+                      <div className="results-summary">{summaryParts.join(' • ')}</div>
+                      {hasActiveFilter && (
+                        <button className="btn-outline" type="button" onClick={handleClearAllFilters}>
+                          फिल्टर हटाउनुहोस्
+                        </button>
+                      )}
+                    </div>
 
-                <ClassTimeline
-                  groupedDates={groupedDates}
-                  currentVideoId={currentVideo?.id || null}
-                  watchedSet={watchedSet}
-                  onPlayVideo={(v) => setCurrentVideo(v)}
-                  onToggleWatched={handleToggleWatched}
-                />
+                    <ClassTimeline
+                      groupedDates={groupedDates}
+                      currentVideoId={currentVideo?.id || null}
+                      watchedSet={watchedSet}
+                      onPlayVideo={(v) => openVideo(v, orderedPlayable)}
+                      onToggleWatched={handleToggleWatched}
+                      onOpenTopic={openTopicInSyllabus}
+                    />
+                  </>
+                )}
               </div>
             </div>
           </section>
-        ) : (
-          <NotesGrid notes={filteredNotes} />
         )}
       </main>
+
+      <VideoPlayer
+        video={currentVideo}
+        playlist={playlist}
+        groupBy={playerGroupBy}
+        watchedSet={watchedSet}
+        isWatched={currentVideo ? watchedSet.has(currentVideo.id) : false}
+        hasPrev={currentPlayIndex > 0}
+        hasNext={currentPlayIndex !== -1 && currentPlayIndex < playlist.length - 1}
+        onPrev={() => currentPlayIndex > 0 && setCurrentVideo(playlist[currentPlayIndex - 1])}
+        onNext={() =>
+          currentPlayIndex !== -1 &&
+          currentPlayIndex < playlist.length - 1 &&
+          setCurrentVideo(playlist[currentPlayIndex + 1])
+        }
+        onSelect={(v) => setCurrentVideo(v)}
+        onToggleWatched={handleToggleWatched}
+        onAutoMarkWatched={handleAutoMarkWatched}
+        onClose={closeVideo}
+      />
     </>
   );
 }

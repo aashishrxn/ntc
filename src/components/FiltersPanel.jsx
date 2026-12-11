@@ -1,4 +1,6 @@
 import React from 'react';
+import { FLAT_TOPICS } from '../data/syllabus';
+import { toNepaliDigits } from '../utils/nepaliDate';
 
 export default function FiltersPanel({
   instructors,
@@ -11,10 +13,39 @@ export default function FiltersPanel({
   onChangeSubject,
   onChangeStatus,
   onChangeSortOrder,
+  topic = 'all',
+  onChangeTopic,
 }) {
   return (
     <div className="card filter-card">
-      <h2>फिल्टर (Filters)</h2>
+      <div className="card-header">
+        <h2>फिल्टर</h2>
+      </div>
+
+      {onChangeTopic && (
+        <div className="filter-group">
+          <label htmlFor="topic-filter">पाठ्यक्रम बुँदा (Syllabus)</label>
+          <select id="topic-filter" value={topic} onChange={(e) => onChangeTopic(e.target.value)}>
+            <option value="all">सबै बुँदा</option>
+            <optgroup label="प्रथम पत्र — सामान्य ज्ञान र गणित">
+              {FLAT_TOPICS.filter((t) => t.paperId === 'p1').map((t) => (
+                <option key={t.id} value={t.id}>
+                  {toNepaliDigits(t.code)} {t.text.length > 44 ? `${t.text.slice(0, 44)}…` : t.text}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="द्वितीय पत्र — सेवा सम्बन्धी">
+              {FLAT_TOPICS.filter((t) => t.paperId === 'p2').map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.depth ? '\u00A0\u00A0\u00A0' : ''}
+                  {toNepaliDigits(t.code)} {t.text.length > 44 ? `${t.text.slice(0, 44)}…` : t.text}
+                </option>
+              ))}
+            </optgroup>
+            <option value="extra">★ अभिमुखीकरण / QAD / अभ्यास</option>
+          </select>
+        </div>
+      )}
 
       <div className="filter-group">
         <label htmlFor="instructor-filter">शिक्षक (Instructor)</label>

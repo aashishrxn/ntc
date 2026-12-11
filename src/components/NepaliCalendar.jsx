@@ -5,6 +5,7 @@ import {
   formatBSMonthNepali,
   toNepaliDigits,
 } from '../utils/nepaliDate';
+import Icon from './Icon';
 
 export default function NepaliCalendar({
   months,
@@ -32,7 +33,9 @@ export default function NepaliCalendar({
   return (
     <div className="card calendar-card">
       <div className="card-header">
-        <h2>नेपाली पात्रो (बि.सं.)</h2>
+        <h2>
+          <Icon name="calendar" size={15} /> मिति अनुसार
+        </h2>
         {(selectedDate || selectedMonth !== 'all') && (
           <button className="text-btn" type="button" onClick={onResetDate}>
             सबै मिति
@@ -46,7 +49,7 @@ export default function NepaliCalendar({
           className={`month-pill ${selectedMonth === 'all' && !selectedDate ? 'active' : ''}`}
           onClick={onResetDate}
         >
-          सबै <span className="pill-count">({videos.length})</span>
+          सबै <span className="pill-count">{toNepaliDigits(videos.length)}</span>
         </button>
 
         {monthsDesc.map((ym) => {
@@ -59,7 +62,7 @@ export default function NepaliCalendar({
               className={`month-pill ${isActive ? 'active' : ''}`}
               onClick={() => onSelectMonth(ym)}
             >
-              {formatBSMonthNepali(ym)} <span className="pill-count">({count})</span>
+              {formatBSMonthNepali(ym)} <span className="pill-count">{toNepaliDigits(count)}</span>
             </button>
           );
         })}
@@ -74,10 +77,10 @@ export default function NepaliCalendar({
             onClick={() => idx > 0 && onChangeCalendarMonth(months[idx - 1])}
             title="अघिल्लो महिना"
           >
-            ‹
+            <Icon name="chevronLeft" size={16} />
           </button>
           <span className="calendar-month-label">
-            {formatBSMonthNepali(calendarMonth)} ({calendarMonth})
+            {formatBSMonthNepali(calendarMonth)}
           </span>
           <button
             className="cal-nav-btn"
@@ -88,7 +91,7 @@ export default function NepaliCalendar({
             }
             title="अर्को महिना"
           >
-            ›
+            <Icon name="chevronRight" size={16} />
           </button>
         </div>
 
@@ -130,7 +133,7 @@ export default function NepaliCalendar({
         </div>
 
         <div className="calendar-legend">
-          <span className="legend-dot" /> कक्षा भएको दिन (संख्या = कक्षा)
+          <span className="legend-dot" /> कक्षा भएको दिन · अंक = कक्षा संख्या
         </div>
       </div>
     </div>
